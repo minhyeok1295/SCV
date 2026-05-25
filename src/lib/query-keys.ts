@@ -6,3 +6,7 @@ export const todoKeys = {
   list: (filters: TodoFilters) => [...todoKeys.all, "list", filters] as const,
   detail: (id: string) => [...todoKeys.all, "detail", id] as const,
 };
+
+export const newsKeys = {
+  all: ["news"] as const,
+};

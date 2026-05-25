@@ -25,7 +25,7 @@ export function RegisterForm() {
         method: "POST",
         body: JSON.stringify(values),
       });
-      window.location.assign("/tasks");
+      window.location.assign("/home");
     } catch (err) {
       if (err instanceof FetchError && err.fields) {
         for (const [field, message] of Object.entries(err.fields)) {

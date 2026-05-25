@@ -4,7 +4,7 @@ import { LoginForm } from "@/components/auth/LoginForm";
 
 export default async function LoginPage() {
   // Already signed in? Skip the form.
-  if (await getCurrentUser()) redirect("/tasks");
+  if (await getCurrentUser()) redirect("/home");
 
   return (
     <main className="flex min-h-screen items-center justify-center p-6">

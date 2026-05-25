@@ -26,7 +26,7 @@ export function LoginForm() {
         body: JSON.stringify(values),
       });
       // Full navigation so the new session is picked up by the server + middleware.
-      window.location.assign("/tasks");
+      window.location.assign("/home");
     } catch (err) {
       if (err instanceof FetchError && err.fields) {
         for (const [field, message] of Object.entries(err.fields)) {

@@ -1,7 +1,8 @@
 # SCV — My Command Center
 
-Personal productivity dashboard. This slice implements **email/password auth**
-and the **Todo module** (notes, links, schedule, and the dashboard come later).
+Personal productivity dashboard. So far: **email/password auth** and a **`/home`
+dashboard** with a tasks column on the left and a live **market-news** column on
+the right (notes, links, and schedule come later).
 
 ## Stack
 
@@ -19,7 +20,7 @@ npm run dev                   # http://localhost:1234  → redirects to /login
 
 Open the app and you'll land on **/login**. Click **Create one** to register an
 account (email + password, 8+ chars), which signs you in and drops you at
-**/tasks**. From then on the session persists; **Sign out** clears it.
+**/home** (tasks left, market news right). The session persists; **Sign out** clears it.
 
 ## Auth
 
@@ -51,6 +52,14 @@ account (email + password, 8+ chars), which signs you in and drops you at
 - **Gate**: `src/middleware.ts`
 - **Tests**: `tests/auth.test.ts`
 
+## Home & news module map
+
+- **Page**: `src/app/home/page.tsx` (guarded; two-column tasks + news layout)
+- **News API**: `src/app/api/news/route.ts` (auth-gated)
+- **Source**: `src/lib/news.ts` — merges keyless MarketWatch RSS feeds (parsed with
+  `fast-xml-parser`), deduped, newest-first, upstream cached 5 min
+- **UI/hook**: `src/components/news/NewsPanel.tsx`, `src/hooks/useNews.ts`
+
 ## Todo module map
 
 - **API**: `src/app/api/todos/route.ts` (list/create), `src/app/api/todos/[id]/route.ts` (read/update/delete, soft delete)
@@ -58,5 +67,4 @@ account (email + password, 8+ chars), which signs you in and drops you at
 - **Data helpers**: `src/lib/prisma.ts`, `src/lib/api.ts`
 - **Hooks**: `src/hooks/useTodos.ts` (query + mutations, optimistic toggle)
 - **UI**: `src/components/tasks/*`, with loading/empty/error states in `src/components/ui/*`
-- **Page**: `src/app/tasks/page.tsx` (guarded; redirects to `/login` when signed out)
 - **Tests**: `tests/todo.schema.test.ts`, `tests/todos.route.test.ts`

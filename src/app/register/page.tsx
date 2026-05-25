@@ -3,7 +3,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { RegisterForm } from "@/components/auth/RegisterForm";
 
 export default async function RegisterPage() {
-  if (await getCurrentUser()) redirect("/tasks");
+  if (await getCurrentUser()) redirect("/home");
 
   return (
     <main className="flex min-h-screen items-center justify-center p-6">
